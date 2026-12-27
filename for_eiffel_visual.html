@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090817">
+<title>For Eiffel, from somewhere in the universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark; --bg:#090817; --ink:#f4efff; --muted:#aaa3c5;
+  --gold:#f6d49c; --blue:#9ebdff; --pink:#e9a9c6; --line:#ffffff20;
+  --serif:"Newsreader",Georgia,serif; --mono:"DM Mono",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:radial-gradient(ellipse at 50% 12%,#21183d 0%,#0d0b20 42%,var(--bg) 78%);color:var(--ink);font:300 18px/1.65 var(--serif);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+canvas#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#progress{position:fixed;z-index:20;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--gold),var(--pink));box-shadow:0 0 12px #f6d49c88}
+nav{position:fixed;z-index:15;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1.2rem,5vw,4rem);font:10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#d7d0edaa;mix-blend-mode:screen;pointer-events:none}
+nav span:last-child{color:var(--gold)}
+main{position:relative;z-index:1}
+.scene{position:relative;min-height:100svh;display:grid;place-items:center;padding:8rem 1.3rem 5rem;isolation:isolate}
+.inner{width:min(100%,760px);margin:auto;text-align:center;position:relative}
+.eyebrow{font:10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+h1,h2,p{margin-top:0}
+h1{font:italic 300 clamp(3.1rem,10vw,7rem)/.98 var(--serif);letter-spacing:-.045em;margin:0 auto 1.5rem;max-width:850px}
+h2{font:italic 300 clamp(2.3rem,7vw,4.7rem)/1.04 var(--serif);letter-spacing:-.035em;margin:0 auto 1.5rem}
+p{max-width:590px;margin:0 auto 1.05rem}
+.lead{font-size:clamp(1.2rem,3vw,1.55rem);line-height:1.55}
+.small{font-size:14px;color:var(--muted)}
+.gold{color:var(--gold)} .blue{color:var(--blue)} .pink{color:var(--pink)}
+.rule{width:54px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:2rem auto}
+.scroll-cue{margin-top:3rem;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#aaa3c588}
+.scroll-cue:after{content:"";display:block;width:1px;height:38px;background:linear-gradient(var(--gold),transparent);margin:1rem auto 0;animation:drop 2s infinite}
+@keyframes drop{0%,100%{transform:scaleY(.65);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+/* Hero */
+.hero{min-height:100svh;overflow:hidden}
+.hero .inner{padding-top:2rem}
+.hero-orbit{position:relative;width:min(78vw,420px);aspect-ratio:1;margin:0 auto 2.2rem;display:grid;place-items:center}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #d8c7ff22;border-radius:50%;inset:7%;transform:rotate(-28deg) scaleY(.38);animation:orbit 24s linear infinite}
+.hero-orbit:after{inset:0;transform:rotate(52deg) scaleY(.55);border-color:#f6d49c35;animation-duration:34s;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(332deg) scaleY(.38)}}
+.core{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff5d9 0%,#e7c9a0 7%,#9c80a8 24%,#41345f 49%,#15132c 72%);box-shadow:0 0 35px #d6b7ff55,0 0 100px #9b85ff22,inset -12px -15px 28px #050511;animation:breath 5s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.055);box-shadow:0 0 48px #d6b7ff77,0 0 125px #9b85ff33,inset -12px -15px 28px #050511}}
+.orbit-dot{position:absolute;width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 15px var(--gold);top:14%;left:22%}
+.hero h1{max-width:700px}
+.hero .sub{color:var(--muted);font-style:italic;font-size:1.15rem}
+/* visual interludes */
+.visual{width:min(100%,620px);margin:2.8rem auto 2.2rem;position:relative}
+.visual svg{width:100%;height:auto;overflow:visible}
+.caption{font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8f88aa;margin-top:.9rem}
+.atom-cloud{height:210px;position:relative;display:grid;place-items:center}
+.atom-cloud .nucleus{width:13px;height:13px;border-radius:50%;background:#fff3d7;box-shadow:0 0 25px 8px #f6d49c55;z-index:2}
+.atom-cloud .shell{position:absolute;width:160px;height:70px;border:1px solid #a9bfff55;border-radius:50%;transform:rotate(30deg)}
+.atom-cloud .shell:nth-child(2){transform:rotate(90deg)}
+.atom-cloud .shell:nth-child(3){transform:rotate(150deg)}
+.atom-cloud .electron{position:absolute;width:6px;height:6px;background:var(--blue);border-radius:50%;box-shadow:0 0 12px var(--blue);animation:electron 8s linear infinite}
+.atom-cloud .electron.e2{animation-delay:-2.6s}.atom-cloud .electron.e3{animation-delay:-5.2s}
+@keyframes electron{from{transform:rotate(0) translateX(80px) rotate(0)}to{transform:rotate(360deg) translateX(80px) rotate(-360deg)}}
+.element-row{display:flex;justify-content:center;gap:clamp(.5rem,3vw,1.3rem);flex-wrap:wrap;margin:2rem auto}
+.element{width:74px;height:82px;border:1px solid #ffffff24;background:linear-gradient(145deg,#ffffff0b,#ffffff02);display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(8px)}
+.element b{font:24px var(--serif);font-weight:300;color:var(--gold)}
+.element span{font:8px var(--mono);letter-spacing:.12em;color:var(--muted);margin-top:3px}
+.quote-panel{border:1px solid #ffffff20;background:linear-gradient(135deg,#ffffff0c,#ffffff03);padding:clamp(1.5rem,5vw,3rem);position:relative;backdrop-filter:blur(10px);box-shadow:0 20px 80px #0003}
+.quote-panel:before{content:"“";position:absolute;top:-.55em;left:1rem;font:5rem var(--serif);color:#f6d49c66}
+.quote-panel p{font-size:clamp(1.25rem,3vw,1.8rem);font-style:italic;line-height:1.4}
+.constellation{max-width:540px;margin:2.5rem auto 1rem}
+.constellation svg{width:100%;filter:drop-shadow(0 0 10px #a9bfff22)}
+.constellation .line{stroke:#a9bfff66;stroke-width:1;stroke-dasharray:3 7;animation:dash 18s linear infinite}
+.constellation .star{fill:#f6d49c;filter:drop-shadow(0 0 5px #f6d49c)}
+@keyframes dash{to{stroke-dashoffset:-100}}
+.timeline{display:flex;align-items:center;justify-content:center;gap:0;margin:2.5rem auto;max-width:500px}
+.timeline .node{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #f6d49c88;flex:0 0 auto}
+.timeline .track{height:1px;background:linear-gradient(90deg,#9ebdff22,#f6d49c88,#e9a9c622);flex:1}
+.timeline-labels{display:flex;justify-content:space-between;max-width:540px;margin:-1.6rem auto 2.5rem;font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8f88aa}
+.final-name{font:italic 300 clamp(4rem,16vw,9rem)/.9 var(--serif);letter-spacing:-.06em;color:var(--gold);text-shadow:0 0 40px #f6d49c33;margin:2rem 0}
+.final-orbit{width:min(76vw,350px);aspect-ratio:1;margin:0 auto 2rem;position:relative;display:grid;place-items:center}
+.final-orbit:before,.final-orbit:after{content:"";position:absolute;inset:4%;border:1px solid #f6d49c55;border-radius:50%;transform:rotate(45deg) scaleY(.36);animation:orbit 30s linear infinite}
+.final-orbit:after{inset:14%;transform:rotate(-45deg) scaleY(.55);border-color:#9ebdff55;animation-duration:22s}
+.final-orbit .star-core{width:9px;height:9px;background:#fff1d1;border-radius:50%;box-shadow:0 0 18px 8px #f6d49c55,0 0 80px 30px #a98eff22}
+.footer-note{font:9px var(--mono);letter-spacing:.15em;color:#8f88aa;text-transform:uppercase;margin-top:3rem}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay1{transition-delay:.15s}.delay2{transition-delay:.3s}
+#touch-hint{position:fixed;z-index:12;bottom:max(1rem,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:9px var(--mono);letter-spacing:.15em;color:#aaa3c588;pointer-events:none;transition:opacity .7s}
+@media(max-width:520px){
+  body{font-size:17px}
+  .scene{padding-top:7rem;padding-bottom:5rem}
+  .hero-orbit{width:76vw}
+  .visual{margin:2rem auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><span>a small note in the universe</span><span>15 · ∞</span></nav>
+<div id="touch-hint">scroll to continue · tap anywhere to scatter stardust</div>
+
+<main>
+<section class="scene hero">
+  <div class="inner">
+    <div class="hero-orbit reveal">
+      <div class="core"></div><i class="orbit-dot"></i>
+    </div>
+    <div class="eyebrow reveal delay1">a birthday letter for</div>
+    <h1 class="reveal delay1">A coincidence<br>worth being grateful for.</h1>
+    <p class="sub reveal delay2">For Eiffel, with wonder.</p>
+    <div class="scroll-cue reveal delay2">begin anywhere, but begin slowly</div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">01 / before a name</div>
+    <h2 class="reveal">You began<br>long before <em class="gold">you.</em></h2>
+    <div class="visual reveal delay1">
+      <div class="atom-cloud">
+        <i class="shell"></i><i class="shell"></i><i class="shell"></i>
+        <i class="nucleus"></i><i class="electron"></i><i class="electron e2"></i><i class="electron e3"></i>
+      </div>
+      <div class="caption">matter, in motion · a small architecture of existence</div>
+    </div>
+    <p class="lead reveal delay1">Long before the world learned your name, stars were already making the elements that would one day become you.</p>
+    <p class="reveal delay2">They burned without knowing what their scattered remains would become. I wish they could have seen.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">02 / the ingredients</div>
+    <h2 class="reveal">A universe<br>inside the <em class="gold">ordinary.</em></h2>
+    <div class="element-row reveal delay1">
+      <div class="element"><b>Fe</b><span>IRON</span></div>
+      <div class="element"><b>Ca</b><span>CALCIUM</span></div>
+      <div class="element"><b>C</b><span>CARBON</span></div>
+      <div class="element"><b>O</b><span>OXYGEN</span></div>
+    </div>
+    <p class="lead reveal">Iron for your blood. Calcium for your bones. Carbon, oxygen, and all the quiet matter that has travelled farther than either of us can imagine.</p>
+    <div class="rule reveal"></div>
+    <p class="reveal delay1">Across an almost incomprehensible stretch of time, none of it had to find its way to you.</p>
+    <p class="reveal delay2"><em class="gold">And yet, here you are.</em></p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">03 / more than matter</div>
+    <h2 class="reveal">The parts are not<br>the <em class="blue">whole.</em></h2>
+    <div class="visual reveal delay1">
+      <svg viewBox="0 0 560 270" role="img" aria-label="Particles connecting into a luminous constellation">
+        <defs>
+          <radialGradient id="glow"><stop stop-color="#fff1d1"/><stop offset="1" stop-color="#f6d49c" stop-opacity="0"/></radialGradient>
+          <linearGradient id="thread"><stop stop-color="#9ebdff" stop-opacity="0"/><stop offset=".5" stop-color="#9ebdff" stop-opacity=".8"/><stop offset="1" stop-color="#f6d49c" stop-opacity="0"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#thread)" stroke-width="1.2">
+          <path d="M65 168 148 79 230 137 315 54 405 130 492 72"/>
+          <path d="M65 168 170 211 230 137 330 218 405 130 492 72"/>
+          <path d="M148 79 170 211 315 54 330 218 492 72"/>
+          <path d="M65 168 230 137 405 130"/>
+        </g>
+        <g fill="#d9e4ff">
+          <circle cx="65" cy="168" r="3"/><circle cx="148" cy="79" r="4"/><circle cx="170" cy="211" r="2.5"/>
+          <circle cx="230" cy="137" r="5"/><circle cx="315" cy="54" r="3"/><circle cx="330" cy="218" r="3"/>
+          <circle cx="405" cy="130" r="5"/><circle cx="492" cy="72" r="3.5"/>
+        </g>
+        <circle cx="230" cy="137" r="36" fill="url(#glow)" opacity=".65"/>
+        <circle cx="405" cy="130" r="28" fill="url(#glow)" opacity=".55"/>
+      </svg>
+      <div class="caption">connection changes what the pieces can become</div>
+    </div>
+    <p class="lead reveal">Knowing what you are made of would tell me almost nothing about who you are.</p>
+    <p class="reveal delay1">No inventory of atoms could explain the particular way your mind moves, the things that make you laugh, or the small details that make you <em class="gold">you.</em></p>
+    <p class="reveal delay2">Somewhere between all those separate pieces, something singular came into being.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">04 / a human thing</div>
+    <h2 class="reveal">You don't have to<br>become a <em class="pink">miracle.</em></h2>
+    <div class="quote-panel reveal delay1">
+      <p>There is no requirement to turn every difficult day into a lesson, or every year into an achievement.</p>
+    </div>
+    <div class="rule reveal"></div>
+    <p class="lead reveal delay1">I hope you give yourself room to be unfinished.</p>
+    <p class="reveal delay2">Even when life feels harder to understand, I hope you remember that you are allowed to simply live it, one day at a time.</p>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">05 / the improbable meeting</div>
+    <h2 class="reveal">And then, somehow,<br><em class="gold">there was us.</em></h2>
+    <div class="constellation reveal delay1">
+      <svg viewBox="0 0 560 245" role="img" aria-label="Two distant constellations connected by a line of stars">
+        <path class="line" d="M55 166 105 100 155 137 205 66 260 123 310 95 365 157 415 78 470 120 520 57"/>
+        <path class="line" d="M55 166 155 137 260 123 365 157 470 120"/>
+        <g class="star">
+          <circle cx="55" cy="166" r="3"/><circle cx="105" cy="100" r="4"/><circle cx="155" cy="137" r="2.5"/>
+          <circle cx="205" cy="66" r="3.5"/><circle cx="260" cy="123" r="5"/><circle cx="310" cy="95" r="2.5"/>
+          <circle cx="365" cy="157" r="4"/><circle cx="415" cy="78" r="3"/><circle cx="470" cy="120" r="4"/><circle cx="520" cy="57" r="3"/>
+        </g>
+        <circle cx="260" cy="123" r="23" fill="#f6d49c" opacity=".08"/>
+      </svg>
+      <div class="caption">two lives · one unlikely intersection</div>
+    </div>
+    <p class="lead reveal">There were so many ways our lives could have passed without touching.</p>
+    <p class="reveal delay1">Different places. Different hours. A thousand tiny turns neither of us could predict.</p>
+    <p class="reveal delay2">I don't know whether to call it fate, coincidence, or just the strange mathematics of being alive.</p>
+    <div class="quote-panel reveal delay2" style="margin-top:2rem">
+      <p> I only know that, out of all those possibilities, <em class="gold">somehow, I got to know you.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="inner">
+    <div class="eyebrow reveal">06 / the arrow of time</div>
+    <h2 class="reveal">Nothing stays.<br>Some things <em class="blue">matter.</em></h2>
+    <div class="timeline reveal delay1"><i class="node"></i><i class="track"></i><i class="node"></i><i class="track"></i><i class="node"></i><i class="track"></i><i class="node"></i></div>
+    <div class="timeline-labels reveal delay1"><span>then</span><span>the moment</span><span>becoming</span><span>next</span></div>
+    <p class="lead reveal">Time keeps moving, even when a moment feels too good to leave behind.</p>
+    <p class="reveal delay1">We cannot hold a day still. We cannot return to the exact person we were when it happened.</p>
+    <p class="reveal delay2">But there is something quietly beautiful about getting to know someone while both of you are still becoming.</p>
+    <p class="reveal delay2"><em class="gold">I'm genuinely glad your life crossed mine.</em></p>
+  </div>
+</section>
+
+<section class="scene final">
+  <div class="inner">
+    <div class="eyebrow reveal">one more revolution around the sun</div>
+    <div class="final-orbit reveal delay1"><i class="star-core"></i></div>
+    <h2 class="final-name reveal delay1">Eiffel.</h2>
+    <div class="rule reveal delay1"></div>
+    <p class="lead reveal">Happy birthday.</p>
+    <p class="reveal delay1">I hope this next year gives you things worth looking forward to, people who make the days feel lighter, and enough quiet moments to hear your own thoughts clearly.</p>
+    <p class="reveal delay1">I hope you keep discovering the world without feeling that you have to solve all of it. I hope you keep becoming, at your own pace.</p>
+    <div class="quote-panel reveal delay2" style="margin-top:2.2rem">
+      <p>And if you ever wonder whether your presence makes a difference, remember this:</p>
+      <p><em class="gold">In a universe this vast, I am grateful that I get to know this particular person.</em></p>
+    </div>
+    <p class="footer-note reveal delay2">written beneath the same enormous sky · for Eiffel</p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const progress = document.getElementById('progress');
+  const hint = document.getElementById('touch-hint');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, stars = [], pointer = {x:-1000,y:-1000}, hintTimer;
+
+  function resize(){
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth; h = innerHeight;
+    canvas.width = w*d; canvas.height = h*d;
+    ctx.setTransform(d,0,0,d,0,0);
+    const count = Math.min(180, Math.floor(w*h/6500));
+    stars = Array.from({length:count}, () => ({
+      x:Math.random()*w, y:Math.random()*h, r:Math.random()*1.25+.25,
+      a:Math.random()*.55+.18, phase:Math.random()*6.28, drift:(Math.random()-.5)*.08
+    }));
+  }
+
+  function draw(t=0){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const twinkle = reduced ? 1 : .68 + .32*Math.sin(t*.0007+s.phase);
+      ctx.globalAlpha = s.a*twinkle;
+      ctx.fillStyle = '#e8e4ff';
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+      if(!reduced) s.y += s.drift;
+      if(s.y > h+2) s.y = -2;
+      if(s.y < -2) s.y = h+2;
+    }
+    ctx.globalAlpha = 1;
+    if(!reduced && pointer.x > -500){
+      const glow = ctx.createRadialGradient(pointer.x,pointer.y,0,pointer.x,pointer.y,100);
+      glow.addColorStop(0,'#f6d49c20'); glow.addColorStop(1,'#f6d49c00');
+      ctx.fillStyle=glow; ctx.fillRect(pointer.x-100,pointer.y-100,200,200);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  function updateProgress(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY/max*100 : 0) + '%';
+    hint.style.opacity = scrollY > 80 ? '0' : '.8';
+  }
+
+  addEventListener('pointermove', e => { pointer.x=e.clientX; pointer.y=e.clientY; }, {passive:true});
+  addEventListener('pointerdown', e => {
+    pointer.x=e.clientX; pointer.y=e.clientY;
+    if(reduced) return;
+    for(let i=0;i<18;i++){
+      const angle=Math.random()*Math.PI*2, distance=Math.random()*95;
+      const x=e.clientX+Math.cos(angle)*distance, y=e.clientY+Math.sin(angle)*distance;
+      ctx.globalAlpha=.8; ctx.fillStyle=i%3===0?'#f6d49c':'#c9d7ff';
+      ctx.beginPath(); ctx.arc(x,y,Math.random()*1.7+.5,0,Math.PI*2); ctx.fill();
+    }
+  });
+  addEventListener('scroll', updateProgress, {passive:true});
+  addEventListener('resize', resize);
+  resize(); updateProgress(); requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
